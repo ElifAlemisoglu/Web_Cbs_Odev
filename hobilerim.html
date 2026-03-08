@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Hobilerim ve Harita</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+    <nav>
+        <a href="index.html">Hakkımda</a>
+        <a href="hobilerim.html">Hobilerim</a>
+        <a href="iletisim.html">İletişim</a>
+    </nav>
+
+    <main>
+        <h1>Hobilerim</h1>
+        <ul>
+            <li>Fotoğraf çekmek </li>
+            <li>Elişi yapmak </li>
+            <li>Spor yapmak </li>
+        </ul>
+
+        <h2>Ziyaret Ettiğim Yerler</h2>
+        <div id="map" style="height: 400px; width: 100%;"></div>
+    </main>
+
+    <script>
+        var map = L.map('map').setView([41.0082, 28.9784], 6); // Türkiye merkezli
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        // Örnek bir işaretçi (Trabzon/Vakfıkebir bölgesi için)
+        L.marker([41.0431, 39.2831]).addTo(map)
+            .bindPopup('Vakfıkebir')
+            .openPopup();
+    </script>
+</body>
+</html>
